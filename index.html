@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusVoice | Complaint Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="background-mesh"></div>
+
+    <div id="app">
+        <!-- Toast Notification Container -->
+        <div id="toast-container"></div>
+
+        <!-- AUTH PAGE -->
+        <section id="auth-page" class="page active">
+            <div class="glass-card auth-card">
+                <div class="logo">
+                    <h1>CampusVoice</h1>
+                    <p>Student Grivance Redressal Portal</p>
+                </div>
+                <div class="auth-tabs">
+                    <button class="tab-btn active" onclick="switchAuthTab('student', event)">Student</button>
+                    <button class="tab-btn" onclick="switchAuthTab('admin', event)">Admin</button>
+                </div>
+
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="input-group">
+                        <label>ID / Username</label>
+                        <input type="text" id="username" placeholder="Enter ID" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn primary full-width">Login to Portal</button>
+                </form>
+                <div class="demo-credentials">
+                    <small>Demo: Student (any/any) | Admin (admin/admin)</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- STUDENT PORTAL -->
+        <section id="student-portal" class="page">
+            <nav class="glass-nav">
+                <div class="nav-brand">CampusVoice <span>Student</span></div>
+                <button class="btn logout" onclick="handleLogout()">Logout</button>
+            </nav>
+
+            <main class="container">
+                <div class="grid-layout">
+                    <!-- New Complaint Form -->
+                    <div class="glass-card">
+                        <h2>Register Complaint</h2>
+                        <form id="complaint-form" onsubmit="handleSubmitComplaint(event)">
+                            <div class="input-group">
+                                <label>Title</label>
+                                <input type="text" name="title" placeholder="Brief subject" required>
+                            </div>
+                            <div class="row">
+                                <div class="input-group">
+                                    <label>Category</label>
+                                    <select name="category" required>
+                                        <option value="Academic">Academic</option>
+                                        <option value="Infrastructure">Infrastructure</option>
+                                        <option value="Hostel">Hostel</option>
+                                        <option value="Mess">Mess</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label>Urgency</label>
+                                    <select name="urgency" required>
+                                        <option value="Low">Low</option>
+                                        <option value="Medium" selected>Medium</option>
+                                        <option value="High">High</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Description</label>
+                                <textarea name="description" rows="4" placeholder="Detailed description of the issue..."
+                                    required></textarea>
+                            </div>
+                            <button type="submit" class="btn primary">Submit Complaint</button>
+                        </form>
+                    </div>
+
+                    <!-- My Complaints List -->
+                    <div class="glass-card">
+                        <h2>My Complaints</h2>
+                        <div id="student-complaints-list" class="complaints-container">
+                            <!-- Dynamic Content -->
+                            <div class="empty-state">No complaints found.</div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </section>
+
+        <!-- ADMIN PORTAL -->
+        <section id="admin-portal" class="page">
+            <nav class="glass-nav">
+                <div class="nav-brand">CampusVoice <span>Admin</span></div>
+                <button class="btn logout" onclick="handleLogout()">Logout</button>
+            </nav>
+
+            <main class="container">
+                <!-- Stats Overview -->
+                <div class="stats-grid">
+                    <div class="glass-card stat-card">
+                        <h3>Total</h3>
+                        <p id="stat-total">0</p>
+                    </div>
+                    <div class="glass-card stat-card pending">
+                        <h3>Pending</h3>
+                        <p id="stat-pending">0</p>
+                    </div>
+                    <div class="glass-card stat-card resolved">
+                        <h3>Resolved</h3>
+                        <p id="stat-resolved">0</p>
+                    </div>
+                </div>
+
+                <!-- All Complaints Table -->
+                <div class="glass-card full-width">
+                    <div class="card-header">
+                        <h2>Recent Grievances</h2>
+                        <div class="filters">
+                            <select id="filter-status" onchange="renderAdminComplaints()">
+                                <option value="All">All Status</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Resolved">Resolved</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="glass-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Student</th>
+                                    <th>Category</th>
+                                    <th>Title</th>
+                                    <th>Urgency</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-complaints-body">
+                                <!-- Dynamic Content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
